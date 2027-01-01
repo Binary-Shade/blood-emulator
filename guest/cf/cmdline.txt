@@ -1,0 +1,9 @@
+# Added after the vendor_boot command line. {tsc_khz} is filled in by the host.
+console=ttyS0,115200
+earlyprintk=serial,ttyS0,115200
+tsc_early_khz={tsc_khz}
+tsc=reliable
+no_timer_check
+i8042.noaux
+i8042.nokbd
+loglevel=7

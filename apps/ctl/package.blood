@@ -1,0 +1,9 @@
+Package {
+    name: "ctl"
+    version: "0.1.0"
+    entry: "ctl.main"
+    ffi: Ffi {
+        symbols: ["emu_echo", "emu_handles", "emu_smoke", "emu_linux", "emu_devices"]
+        windows: Link { libs: ["emu"], lib_dirs: ["vendor/lib"] }
+    }
+}

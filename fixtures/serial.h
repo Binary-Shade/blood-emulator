@@ -1,0 +1,5 @@
+// 16-bit real mode: mov dx,3f8h / mov al,imm8 / out dx,al (x3) / hlt
+constexpr unsigned char serial[] = {0xba,0xf8,3, 0xb0,'O',0xee, 0xb0,'K',0xee, 0xb0,10,0xee, 0xf4};
+constexpr unsigned char stall[] = {0xeb,0xfe}; // jmp $
+constexpr unsigned char early[] = {0xf4};
+constexpr unsigned char wrong[] = {0xba,0xf8,3,0xb0,'X',0xee,0xf4};

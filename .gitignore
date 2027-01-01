@@ -1,0 +1,16 @@
+# Downloads, builds and Android images. Never publish these.
+.tools/
+out/
+*.img
+*.apk
+*.obb
+*.vhdx
+*.zip
+*.obj
+apps/ctl/vendor/lib/
+.blood/
+# Private: logs of test runs and working notes
+logs/
+*.log
+COORDINATION.md
+build.md

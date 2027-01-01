@@ -1,0 +1,20 @@
+# Keys for Subway Surfers. Save this file and the emulator uses the changes at once.
+# F9 in the emulator turns all key mappings off and on, for example to type a name.
+name Subway Surfers
+app com.kiloo.subwaysurf
+
+swipe A left
+swipe D right
+swipe W up
+swipe S down
+swipe Left left
+swipe Right right
+swipe Up up
+swipe Down down
+
+# Hoverboard
+doubletap Space 50 60
+
+# Pause button. Positions are percent of the screen: from the left, from the top.
+tap P 2.7 4.6
+back Escape

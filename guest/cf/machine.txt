@@ -1,0 +1,41 @@
+ram_mib=3072
+cpus=2
+timeout_s=180
+kernel=kernel
+initrd=initrd
+display=1280x720
+window=0
+disk=03,system.img,ro
+disk=04,data.img,rw
+console=0c,kernel.log
+console=0d,console.log
+console=0e,logcat.log
+console=0f,
+console=10,
+console=11,
+console=12,
+console=13,
+console=14,
+console=15,
+console=16,
+console=17,
+console=18,
+console=19,
+console=1a,
+console=1b,
+console=1c,
+console=1d,
+console=1e,@sensors-control
+console=1f,@sensors-data
+# adb, reachable only from this PC
+vsock=07,3
+forward=127.0.0.1:6555,vsock:5555
+# Android hides eth0 and does not offer eth1 to apps, but configures eth3 by itself. Only the order matters.
+net=01,none
+net=02,none
+net=05,none
+net=06,user
+# The guest composer writes R,G,B,A bytes. Without this red and blue are swapped in the window.
+display_order=rgba
+# Show frames per second at the top left of the window.
+fps=1

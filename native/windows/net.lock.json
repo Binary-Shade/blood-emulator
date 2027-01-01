@@ -1,0 +1,7 @@
+{
+  "mingw-w64-ucrt-x86_64-gettext-runtime-1.0-2-any.pkg.tar.zst": "9d52ec4e0105073e8926d23a4343a049749c7a266981ca103194951d2c49040b",
+  "mingw-w64-ucrt-x86_64-glib2-2.90.3-2-any.pkg.tar.zst": "414ef2da91e960ca90d1d9ea3167ea57bb0135bfd174b3eda414369d5dd26518",
+  "mingw-w64-ucrt-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst": "8a45dc317a285a036bddd79e01505d67b79e44ff49fc3f6e7177a5ea98d098cf",
+  "mingw-w64-ucrt-x86_64-libslirp-4.9.9-1-any.pkg.tar.zst": "82978c768b27d67d21eb673c72fa55e1e48ef916c084e4b99791466086f6f041",
+  "mingw-w64-ucrt-x86_64-pcre2-10.50-2-any.pkg.tar.zst": "27d024ddb232d43f899f7f0e858a27606d4948b97b206d9cd1046b0bffc3e9c2"
+}

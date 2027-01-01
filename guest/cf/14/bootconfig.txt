@@ -1,0 +1,26 @@
+# Values from Google's Cuttlefish launcher (bootconfig_args.cpp, crosvm_manager.cpp, guest_swiftshader).
+androidboot.boot_devices=pci0000:00/0000:00:03.0,pci0000:00/0000:00:04.0
+androidboot.slot_suffix=_a
+# Set by the bootloader on a normal boot. Without it this ramdisk starts recovery.
+androidboot.force_normal_boot=1
+androidboot.verifiedbootstate=orange
+androidboot.vbmeta.device_state=unlocked
+androidboot.serialno=BLOOD0001
+androidboot.fstab_suffix=cf.f2fs.hctr2
+androidboot.serialconsole=0
+androidboot.hw_timeout_multiplier=3
+androidboot.setupwizard_mode=DISABLED
+androidboot.lcd_density=160
+androidboot.enable_bootanimation=1
+androidboot.enable_confirmationui=0
+androidboot.cpuvulkan.version=4206592
+androidboot.hardware.gralloc=minigbm
+androidboot.hardware.hwcomposer=ranchu
+androidboot.hardware.hwcomposer.display_finder_mode=drm
+androidboot.hardware.hwcomposer.display_framebuffer_format=rgba
+androidboot.hardware.egl=angle
+androidboot.hardware.vulkan=pastel
+androidboot.opengles.version=196609
+androidboot.audio.tinyalsa.ignore_output=true
+androidboot.audio.tinyalsa.simulate_input=true
+androidboot.wifi_mac_prefix=5554

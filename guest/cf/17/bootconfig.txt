@@ -1,0 +1,49 @@
+# Values from Google's Cuttlefish launcher (bootconfig_args.cpp, crosvm_manager.cpp, guest_swiftshader).
+androidboot.boot_devices=pci0000:00/0000:00:03.0,pci0000:00/0000:00:04.0
+androidboot.slot_suffix=_a
+# Set by the bootloader on a normal boot. Without it this ramdisk starts recovery.
+androidboot.force_normal_boot=1
+androidboot.verifiedbootstate=orange
+androidboot.vbmeta.device_state=unlocked
+androidboot.serialno=BLOOD0001
+androidboot.fstab_suffix=cf.f2fs.hctr2
+androidboot.serialconsole=0
+androidboot.hw_timeout_multiplier=3
+androidboot.setupwizard_mode=DISABLED
+androidboot.lcd_density=160
+androidboot.enable_bootanimation=1
+androidboot.enable_confirmationui=0
+androidboot.cpuvulkan.version=4206592
+androidboot.hardware.gralloc=minigbm
+androidboot.hardware.hwcomposer=ranchu
+androidboot.hardware.hwcomposer.display_finder_mode=drm
+androidboot.hardware.hwcomposer.display_framebuffer_format=rgba
+androidboot.hardware.egl=angle
+androidboot.hardware.vulkan=pastel
+androidboot.opengles.version=196609
+androidboot.audio.tinyalsa.ignore_output=true
+androidboot.audio.tinyalsa.simulate_input=true
+androidboot.wifi_mac_prefix=5554
+# In-guest KeyMint and Gatekeeper with test keys (launcher option --secure_hals=guest_keymint_insecure,
+# guest_gatekeeper_insecure). Development only: they give no real key protection.
+androidboot.vendor.apex.com.android.hardware.keymint=com.android.hardware.keymint.rust_nonsecure
+androidboot.vendor.apex.com.android.hardware.gatekeeper=com.android.hardware.gatekeeper.nonsecure
+androidboot.vendor.apex.com.android.hardware.secure_element=com.android.hardware.secure_element
+androidboot.vendor.apex.com.android.hardware.strongbox=none
+androidboot.vendor.apex.com.android.hardware.weaver=none
+androidboot.vendor.apex.com.android.hardware.graphics.composer=com.android.hardware.graphics.composer.ranchu
+# This build names the SwiftShader package pastel. Newer launcher source calls it swiftshader.
+androidboot.vendor.apex.com.google.cf.vulkan=com.google.cf.vulkan.pastel
+androidboot.vendor.apex.com.google.emulated.camera.provider.hal=com.google.emulated.camera.provider.hal
+androidboot.hypervisor.vm.supported=0
+androidboot.hypervisor.protected_vm.supported=0
+androidboot.ddr_size=3072MB
+androidboot.wifi_impl=virt_wifi
+# Unset means port 0, which is privileged. The lights HAL then panics and system_server waits forever.
+androidboot.vsock_lights_port=6900
+androidboot.vsock_lights_cid=3
+# The Thread network HAL aborts when the node id is 0.
+androidboot.openthread_node_id=1
+# No modem on this board. Without this the phone process waits for it forever.
+androidboot.vendor.apex.com.google.cf.rild=none
+# Do not set com.google.cf.bt=none: com.android.bluetooth then aborts in a loop.

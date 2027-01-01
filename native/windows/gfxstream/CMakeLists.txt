@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.20)
+project(renderer_check LANGUAGES CXX)
+enable_testing()
+include(revision.cmake)
+get_filename_component(root "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
+set(src "${root}/.tools/gfx/gfxstream-${rev}/host")
+set(bin "${root}/out/gfxstream")
+# Upstream's public header unconditionally declares DLL exports on Windows.
+file(READ "${src}/include/gfxstream/virtio-gpu-gfxstream-renderer.h" api)
+string(REPLACE "__declspec(dllexport)" "__declspec(dllimport)" api "${api}")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/renderer_api.h" "${api}")
+add_executable(renderer_check check.cpp)
+target_compile_features(renderer_check PRIVATE cxx_std_17)
+target_include_directories(renderer_check PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" "${src}")
+target_link_libraries(renderer_check PRIVATE "${bin}/host/gfxstream_backend.lib")
+add_test(NAME renderer_check COMMAND renderer_check)
+set_tests_properties(renderer_check PROPERTIES TIMEOUT 25
+    ENVIRONMENT "PATH=${bin}")

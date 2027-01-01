@@ -1,0 +1,9 @@
+ram_mib=2048
+cpus=2
+timeout_s=120
+kernel=kernel
+initrd=initrd
+disk=03,system.img,ro
+disk=04,cache.img,rw
+disk=05,userdata.img,rw
+disk=06,metadata.img,rw

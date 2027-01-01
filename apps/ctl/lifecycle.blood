@@ -1,0 +1,41 @@
+namespace ctl
+
+@derive(std.Eq)
+enum State { Idle, Running, Failed, Stopping, Closed }
+enum Event { Start, SetupError, Cancel, Release }
+
+fn transition(state: State, event: Event) -> State {
+    match state {
+        .Idle => match event {
+            .Start => .Running,
+            .SetupError => .Failed,
+            _ => .Idle,
+        },
+        .Running => match event {
+            .Cancel => .Stopping,
+            _ => .Running,
+        },
+        .Failed => .Stopping,
+        .Stopping => match event {
+            .Release => .Closed,
+            _ => .Stopping,
+        },
+        .Closed => .Closed,
+    }
+}
+
+test "mock duplicate start and cancel" {
+    let started = transition(.Idle, .Start)
+    assert started == State.Running
+    assert transition(started, .Start) == State.Running
+    let stopping = transition(started, .Cancel)
+    assert stopping == State.Stopping
+    assert transition(stopping, .Release) == State.Closed
+}
+
+test "mock setup failure unwinds" {
+    let failed = transition(.Idle, .SetupError)
+    assert failed == State.Failed
+    let stopping = transition(failed, .Cancel)
+    assert transition(stopping, .Release) == State.Closed
+}

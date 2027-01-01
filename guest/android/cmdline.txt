@@ -1,0 +1,12 @@
+# One argument per line, joined with spaces. {tsc_khz} is filled in by the host.
+console=ttyS0,115200
+earlyprintk=serial,ttyS0,115200
+8250.nr_uarts=1
+tsc_early_khz={tsc_khz}
+tsc=reliable
+no_timer_check
+i8042.noaux
+i8042.nokbd
+loglevel=7
+printk.devkmsg=on
+panic=-1

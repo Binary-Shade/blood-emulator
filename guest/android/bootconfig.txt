@@ -1,0 +1,8 @@
+# Android boot properties. init exposes androidboot.X as ro.boot.X.
+androidboot.hardware = "ranchu"
+androidboot.boot_devices = "pci0000:00/0000:00:03.0"
+androidboot.serialno = "BLOOD0001"
+androidboot.verifiedbootstate = "orange"
+androidboot.vbmeta.size = "6656"
+androidboot.vbmeta.hash_alg = "sha256"
+androidboot.vbmeta.digest = "8bee4f6105b6acd7de887b1ee6629ab07066df02ee9bbca07663adffdad97fc1"
